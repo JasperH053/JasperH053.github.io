@@ -12,6 +12,7 @@ import { RouterLink } from 'vue-router'
 
 <style scoped>
 .nav {
+  --np: var(--pixel);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -24,9 +25,9 @@ import { RouterLink } from 'vue-router'
   isolation: isolate;
   display: inline-grid;
   place-items: center;
-  width: calc(var(--w) * var(--pixel));
-  height: calc(var(--h) * var(--pixel));
-  padding-top: calc(var(--pixel) * 3);
+  width: calc(var(--w) * var(--np));
+  height: calc(var(--h) * var(--np));
+  padding-top: calc(var(--np) * 3);
   color: var(--text);
   font-size: 22px;
   line-height: 1;
@@ -40,11 +41,15 @@ import { RouterLink } from 'vue-router'
   top: 50%;
   left: 50%;
   translate: -50% -50%;
-  width: calc(var(--img-w, var(--w)) * var(--pixel));
-  height: calc(var(--img-h, var(--h)) * var(--pixel));
+  width: calc(var(--img-w, var(--w)) * var(--np));
+  height: calc(var(--img-h, var(--h)) * var(--np));
   background: var(--img) center / 100% 100% no-repeat;
   image-rendering: pixelated;
   transition: all 100ms;
+}
+
+.cloud[aria-current='page'] {
+  z-index: 1;
 }
 
 .cloud:focus-visible {
@@ -63,7 +68,6 @@ import { RouterLink } from 'vue-router'
   --h: 16;
   --img: url('@/assets/clouds/about.png');
 }
-
 
 .projects {
   --w: 42;
@@ -89,4 +93,17 @@ import { RouterLink } from 'vue-router'
   --img-h: 24;
 }
 
+@media (max-width: 560px) {
+  .nav {
+    --np: 3px;
+    flex-wrap: nowrap;
+    gap: clamp(4px, calc((100vw - 331px) / 2), 28px);
+    padding: 20px 8px 28px;
+  }
+
+  .cloud {
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+}
 </style>
