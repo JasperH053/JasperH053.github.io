@@ -24,6 +24,6 @@ import HikerBalloon from '@/components/sky/HikerBalloon.vue'
 }
 
 .content {
-  padding: 0 16px calc(var(--pixel) * 12);
+  padding: 0 16px calc(var(--pixel) * 72);
 }
 </style>
