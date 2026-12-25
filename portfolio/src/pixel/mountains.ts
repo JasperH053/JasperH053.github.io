@@ -1,28 +1,22 @@
 import { hashSeed, mulberry32 } from './rng'
 
-/** A mountain range along the bottom edge. Sizes are in art pixels. */
 export interface RangeConfig {
   seed: number
-  /** One peak per cell of this width, so peaks keep their place when the window resizes. */
   cellWidth: number
   minHeight: number
   maxHeight: number
-  /** Lowest height of the range, so valleys never reach the bottom edge. */
   base: number
-  /** Height lost per column away from a peak. */
   slope: number
 }
 
 export interface Peak {
   x: number
   height: number
-  /** Half the width of the flat top. */
   plateau: number
 }
 
 export function makePeaks(range: RangeConfig, cols: number): Peak[] {
   const peaks: Peak[] = []
-  // Start one cell to the left, so a peak just off-screen still shapes the left edge.
   for (let cell = -1; cell * range.cellWidth < cols + range.cellWidth; cell++) {
     const rng = mulberry32(hashSeed(range.seed, cell))
     peaks.push({
@@ -34,7 +28,6 @@ export function makePeaks(range: RangeConfig, cols: number): Peak[] {
   return peaks
 }
 
-/** The height of the range in each column. */
 export function rangeHeights(peaks: Peak[], range: RangeConfig, cols: number): number[] {
   return Array.from({ length: cols }, (_, x) => {
     let height = range.base

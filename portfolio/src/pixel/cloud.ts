@@ -1,7 +1,6 @@
 import type { Palette } from './palette'
 import type { Rng } from './rng'
 
-/** A cloud silhouette on the art-pixel grid, row-major: 1 = cloud, 0 = empty. */
 export interface CloudShape {
   width: number
   height: number
@@ -18,10 +17,6 @@ function inCircle(px: number, py: number, { cx, cy, r }: Circle): boolean {
   return (px - cx) ** 2 + (py - cy) ** 2 <= r * r
 }
 
-/**
- * Builds a cloud that fills a width × height box: a flat base with rounded ends
- * and a row of round puffs on top.
- */
 export function makeCloudShape(width: number, height: number, rng: Rng): CloudShape {
   const cells = new Uint8Array(width * height)
 
@@ -36,7 +31,6 @@ export function makeCloudShape(width: number, height: number, rng: Rng): CloudSh
   const puffCount = Math.max(1, Math.round(width / height))
   const tallest = Math.floor(puffCount / 2)
   for (let i = 0; i < puffCount; i++) {
-    // The middle puff reaches the top, so the cloud uses the full height.
     const r = height * (i === tallest ? 0.5 : 0.3 + rng() * 0.18)
     const slot = (width * (i + 0.5)) / puffCount
     const cx = Math.min(width - r, Math.max(r, slot + (rng() - 0.5) * r))
@@ -46,7 +40,6 @@ export function makeCloudShape(width: number, height: number, rng: Rng): CloudSh
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      // Test the center of each pixel.
       const px = x + 0.5
       const py = y + 0.5
       const inBase =
@@ -59,7 +52,6 @@ export function makeCloudShape(width: number, height: number, rng: Rng): CloudSh
     }
   }
 
-  // Close one-pixel-wide notches between puffs; they read as noise rather than shape.
   for (let y = 0; y < height; y++) {
     for (let x = 1; x < width - 1; x++) {
       const i = y * width + x
@@ -70,7 +62,6 @@ export function makeCloudShape(width: number, height: number, rng: Rng): CloudSh
   return { width, height, cells }
 }
 
-/** Paints a cloud with its top-left corner at (x, y): white body, light gray underside. */
 export function paintCloud(
   ctx: CanvasRenderingContext2D,
   shape: CloudShape,
@@ -86,7 +77,6 @@ export function paintCloud(
     return filled(col, row + shadeDepth) ? palette.cloud : palette.cloudShade
   }
 
-  // Paint horizontal runs of the same color instead of single pixels.
   for (let row = 0; row < height; row++) {
     let runStart = 0
     let runColor = colorAt(0, row)

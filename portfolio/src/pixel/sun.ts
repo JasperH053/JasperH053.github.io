@@ -9,7 +9,6 @@ const RAY_DIRECTIONS = [
   [-1, -1],
 ] as const
 
-/** Paints a round sun centered on pixel (cx, cy), with short rays in eight directions. */
 export function paintSun(
   ctx: CanvasRenderingContext2D,
   cx: number,
@@ -20,7 +19,6 @@ export function paintSun(
   ctx.fillStyle = color
   for (let dy = -radius; dy <= radius; dy++) {
     for (let dx = -radius; dx <= radius; dx++) {
-      // `+ radius` rounds the outline, so the disc has no single-pixel points at the edges.
       if (dx * dx + dy * dy <= radius * radius + radius) ctx.fillRect(cx + dx, cy + dy, 1, 1)
     }
   }

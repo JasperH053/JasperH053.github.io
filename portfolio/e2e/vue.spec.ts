@@ -45,6 +45,5 @@ test('follows the story with the next buttons', async ({ page }) => {
   await next.click()
   await expect(page).toHaveURL(/\/projects$/)
 
-  // Projects is the end of the story.
   await expect(next).toHaveCount(0)
 })

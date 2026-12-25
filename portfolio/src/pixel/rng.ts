@@ -1,7 +1,5 @@
-/** Returns a number in [0, 1). */
 export type Rng = () => number
 
-/** Small seeded PRNG, so generated art looks the same on every load. */
 export function mulberry32(seed: number): Rng {
   let state = seed >>> 0
   return () => {
@@ -13,7 +11,6 @@ export function mulberry32(seed: number): Rng {
   }
 }
 
-/** Combines several integers into one seed. */
 export function hashSeed(...parts: number[]): number {
   let hash = 2166136261
   for (const part of parts) {

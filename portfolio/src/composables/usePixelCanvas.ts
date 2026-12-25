@@ -2,16 +2,10 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { PIXEL } from '@/pixel/constants'
 
 export interface PixelCanvasOptions {
-  /** Draws the whole layer. Called whenever the grid size changes. */
   draw: (ctx: CanvasRenderingContext2D, cols: number, rows: number) => void
-  /** Keep existing pixels (anchored top-left) on resize, e.g. for a drawing layer. */
   preserve?: boolean
 }
 
-/**
- * A canvas where one canvas pixel is one art pixel, scaled up by CSS to PIXEL
- * CSS pixels. The grid covers the canvas's parent element and follows its size.
- */
 export function usePixelCanvas({ draw, preserve = false }: PixelCanvasOptions) {
   const canvas = ref<HTMLCanvasElement | null>(null)
   const cols = ref(0)
@@ -35,7 +29,6 @@ export function usePixelCanvas({ draw, preserve = false }: PixelCanvasOptions) {
       previous.getContext('2d')?.drawImage(el, 0, 0)
     }
 
-    // Setting the size clears the canvas and resets the context state.
     el.width = nextCols
     el.height = nextRows
     el.style.width = `${nextCols * PIXEL}px`
@@ -53,7 +46,6 @@ export function usePixelCanvas({ draw, preserve = false }: PixelCanvasOptions) {
     if (ctx) draw(ctx, cols.value, rows.value)
   }
 
-  /** Converts a pointer position to art-pixel coordinates on this canvas. */
   function toGrid(event: { clientX: number; clientY: number }) {
     const rect = canvas.value?.getBoundingClientRect()
     if (!rect) return undefined

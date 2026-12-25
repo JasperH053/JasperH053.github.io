@@ -7,7 +7,6 @@ import { hashSeed, mulberry32 } from '@/pixel/rng'
 
 interface Depth {
   seed: number
-  /** Drift speed in art pixels per second. */
   speed: number
   cellWidth: number
   cellHeight: number
@@ -16,15 +15,11 @@ interface Depth {
   maxWidth: number
 }
 
-// Parallax: far clouds are smaller and drift slower than near ones. Far is drawn first.
-// Clouds live in a fixed grid of cells (in art pixels), so resizing the window
-// only reveals or hides clouds and never moves them.
 const DEPTHS: Depth[] = [
   { seed: 2, speed: 0.7, cellWidth: 40, cellHeight: 26, chance: 0.45, minWidth: 8, maxWidth: 16 },
   { seed: 1, speed: 1, cellWidth: 64, cellHeight: 36, chance: 0.55, minWidth: 16, maxWidth: 40 },
 ]
 
-/** How far each depth has drifted, in whole art pixels, so clouds move in pixel steps. */
 let offsets = DEPTHS.map(() => 0)
 
 function drawClouds(ctx: CanvasRenderingContext2D, cols: number, rows: number) {
@@ -56,7 +51,6 @@ let frame = 0
 function tick(now: number) {
   const seconds = now / 1000
   const next = DEPTHS.map((depth) => Math.floor(seconds * depth.speed))
-  // Only redraw when a depth has moved a whole pixel.
   if (next.some((offset, i) => offset !== offsets[i])) {
     offsets = next
     redraw()

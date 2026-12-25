@@ -1,6 +1,5 @@
 import type { Palette } from './palette'
 
-/** A tiny person with brown hair and glasses. */
 export const HIKER = [
   '.HHH.',
   'HHHHH',
@@ -21,8 +20,8 @@ export function hikerColors(palette: Palette): Record<string, string> {
   return {
     H: palette.hair,
     S: palette.skin,
-    G: palette.text, // glasses frame
-    L: palette.cloud, // glasses lens
+    G: palette.text,
+    L: palette.cloud,
     T: palette.shirt,
     P: palette.text,
   }

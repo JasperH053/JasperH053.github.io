@@ -17,11 +17,19 @@ import frame from '@/assets/Images/wolk-lijst.png'
         <img class="frame" :src="frame" alt="" aria-hidden="true" />
       </figure>
 
-      <p>
-        Ik begon deze website, een dag nadat ik mijn 3 daagse frontends
+      <p class="lead">
+        Ik begon deze portfolio een dag nadat ik mijn 3 daagse frontends
         project had ingeleverd.
       </p>
-      <p>hi</p>
+      <p>
+        Mijn hoofd zat nog vol, de prikkels waren opgehoopt van het nadenken en die moest ik ergens kwijt.
+        Dus tekende ik een lucht, zette er wat wolken in en liet ze drijven met het idee dat het mijn zelfgemaakte portfolio ging worden.
+      </p>
+      <p>
+        Dit kunstwerkje is dus ook nog niet klaar, maar de top is in zicht :)
+        Evenals de bergtop hieronder, daar staat een klein poppetje. Dat ben ik. Nog niet
+        boven, maar wel onderweg.
+      </p>
     </div>
   </PagePanel>
 </template>
@@ -45,7 +53,6 @@ header {
   align-items: baseline;
 }
 
-/* De lijst met foto, rechts in de tekst */
 .cloud-frame {
   position: relative;
   float: right;
@@ -55,7 +62,6 @@ header {
   margin: 0 0 10px 16px;
 }
 
-/* De foto, precies in het gat van de lijst */
 .photo {
   position: absolute;
   left: 11.34%;
@@ -65,7 +71,6 @@ header {
   object-fit: cover;
 }
 
-/* De lijst, bovenop de foto */
 .frame {
   position: absolute;
   inset: 0;

@@ -1,25 +1,24 @@
-/* Global tokens and base styles. All colors live here; components use these variables. */
 :root {
-  /* Size of one art pixel in CSS pixels. Keep in sync with PIXEL in src/pixel/constants.ts. */
   --pixel: 4px;
 
-  --sky: #9fd8ff;
-  --cloud: #ffffff;
-  --cloud-shade: #d3dce6;
-  --sun: #ffd84a;
-  --mountain-far: #8c9fbd;
-  --mountain: #5e7394;
-  --hair: #7a4a24;
+  --sky: #c9b6e4;
+  --cloud: #fdf6ff;
+  --cloud-shade: #e3d4f0;
+  --sun: #f7c548;
+  --mountain-far: #5fa8a0;
+  --mountain: #2e5e6e;
+  --hair: #3b2318;
   --skin: #f1c29b;
-  --shirt: #c8453c;
+  --shirt: #ff7aa2;
 
-  --backdrop: #6d91b8;
+  --backdrop: #2d2a55;
   --backdrop-opacity: 0.6;
-  --text: #1d2540;
-  --accent: #2d6fb3;
-  --nav-active: #c1cb00;
-  --panel: #ffffff;
+  --text: #1f1a3a;
+  --accent: #f7c548;
+  --nav-active: #f7c548;
+  --panel: #fdf6ff;
   --panel-border: var(--text);
+  --panel-shadow: rgb(31 26 58 / 0.3);
 }
 
 *,

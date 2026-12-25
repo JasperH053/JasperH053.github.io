@@ -5,9 +5,7 @@ import SkyLayer from './SkyLayer.vue'
 </script>
 
 <template>
-  <!-- Stack of full-screen canvas layers behind the page, back to front. -->
   <div class="sky" aria-hidden="true">
-    <!-- The scene is dimmed so the page content stands out. A drawing layer goes after it, undimmed. -->
     <div class="sky__scene">
       <SkyLayer />
       <CloudLayer />

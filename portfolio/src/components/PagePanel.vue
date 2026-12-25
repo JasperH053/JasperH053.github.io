@@ -2,29 +2,36 @@
 import { RouterLink } from 'vue-router'
 
 defineProps<{
-  /** Route of the next page in the story. Without it, the panel has no "next" button. */
   next?: string
 }>()
 </script>
 
 <template>
-  <section class="panel">
-    <slot />
-    <div v-if="next" class="panel__footer">
-      <RouterLink :to="next" class="next">Volgende</RouterLink>
-    </div>
-  </section>
+  <div class="panel-wrap" :class="{ 'panel-wrap--next': next }">
+    <section class="panel">
+      <slot />
+    </section>
+    <RouterLink v-if="next" :to="next" class="next">Volgende</RouterLink>
+  </div>
 </template>
 
 <style scoped>
-.panel {
+.panel-wrap {
   --p: var(--pixel);
+  position: relative;
   max-width: 720px;
   margin: 0 auto;
+  filter: drop-shadow(calc(var(--p) * 2) calc(var(--p) * 2) 0 var(--panel-shadow));
+}
+
+.panel-wrap--next {
+  margin-bottom: calc(var(--p) * 8);
+}
+
+.panel {
   padding: calc(var(--p) * 6);
   background: var(--panel);
   border: var(--p) solid var(--panel-border);
-  /* Cut one art pixel off each corner for a stepped pixel-art corner. */
   clip-path: polygon(
     0 var(--p),
     var(--p) var(--p),
@@ -41,19 +48,18 @@ defineProps<{
   );
 }
 
-.panel__footer {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: calc(var(--p) * 4);
+.panel-wrap--next .panel {
+  padding-bottom: calc(var(--p) * 12);
 }
 
-/* A pixel-art PNG drawn at 1× (40 × 16), scaled up by --pixel. */
 .next {
-  display: inline-grid;
+  position: absolute;
+  right: calc(var(--p) * 6);
+  bottom: calc(var(--p) * -8);
+  display: grid;
   place-items: center;
   width: calc(var(--p) * 40);
   height: calc(var(--p) * 16);
-  /* Clouds are puffy on top, so the label sits a bit below center, on the cloud's body. */
   padding-top: calc(var(--p) * 3);
   background: url('@/assets/clouds/next.png') center / 100% 100% no-repeat;
   image-rendering: pixelated;
@@ -61,7 +67,7 @@ defineProps<{
   font-size: 22px;
   line-height: 1;
   text-decoration: none;
-  transition: all 100ms;
+  transition: width 100ms steps(2), height 100ms steps(2);
 }
 
 .next:focus-visible {
@@ -74,9 +80,47 @@ defineProps<{
   height: calc(var(--p) * 18);
 }
 
-.panel :slotted(h1) {
-  margin-top: 0;
-  font-size: 32px;
+.panel :deep(h1) {
+  margin: 0 0 calc(var(--p) * 6);
+  font-size: 36px;
+  font-weight: 700;
   line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+.panel :deep(h1)::after {
+  content: '';
+  display: block;
+  width: calc(var(--p) * 18);
+  height: calc(var(--p) * 4);
+  margin-top: calc(var(--p) * 2);
+  background: var(--sun);
+  border: var(--p) solid var(--text);
+}
+
+.panel :deep(p) {
+  margin: 0 0 calc(var(--p) * 5);
+  line-height: 1.7;
+}
+
+.panel :deep(.lead)::first-letter {
+  float: left;
+  margin: calc(var(--p) * 1) calc(var(--p) * 3) 0 0;
+  padding: 0 calc(var(--p) * 2);
+  background: var(--sun);
+  border: var(--p) solid var(--text);
+  color: var(--text);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.panel :deep(.lead) {
+  font-size: 22px;
+}
+
+.panel :deep(::selection) {
+  background: var(--sun);
+  color: var(--text);
 }
 </style>

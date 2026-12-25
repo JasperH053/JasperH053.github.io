@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router'
 import SkyBackground from '@/components/sky/SkyBackground.vue'
 import NavBar from '@/components/nav/NavBar.vue'
+import HikerBalloon from '@/components/sky/HikerBalloon.vue'
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import NavBar from '@/components/nav/NavBar.vue'
       <RouterView />
     </main>
   </div>
+  <HikerBalloon />
 </template>
 
 <style scoped>

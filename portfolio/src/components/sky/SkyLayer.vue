@@ -3,7 +3,6 @@ import { usePixelCanvas } from '@/composables/usePixelCanvas'
 import { readPalette } from '@/pixel/palette'
 import { paintSun } from '@/pixel/sun'
 
-// The sun is anchored to the top-right corner (in art pixels).
 const SUN_RADIUS = 6
 const SUN_RIGHT = 20
 const SUN_TOP = 26

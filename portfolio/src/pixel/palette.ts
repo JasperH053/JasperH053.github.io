@@ -11,7 +11,6 @@ export interface Palette {
   text: string
 }
 
-/** Reads the canvas colors from the CSS variables in src/assets/styles.css. */
 export function readPalette(): Palette {
   const style = getComputedStyle(document.documentElement)
   const read = (name: string) => style.getPropertyValue(name).trim()
